@@ -1,3 +1,5 @@
+
+
 <img width="1693" height="929" alt="Linkedin Post-Skill" src="https://github.com/user-attachments/assets/c1d37c69-31d4-4d9d-ab25-60ad7cf146ba" />
 
 
@@ -297,11 +299,16 @@ skills/smart-git-commit/
 │   ├── CLAUDE.md.example         # Drop-in project config
 │   ├── .gitmessage               # Git commit template
 │   └── pr-body.md                # PR body template
-└── tests/
-    ├── test-scenarios.md         # 7 test scenarios with expected outputs
-    └── fixtures/
-        ├── mixed-diff.txt        # 3-concern mixed diff fixture
-        └── secret-diff.txt       # Diff with embedded fake API key
+├── tests/
+│   ├── test-scenarios.md         # 7 test scenarios with expected outputs
+│   └── fixtures/
+│       ├── mixed-diff.txt        # 3-concern mixed diff fixture
+│       └── secret-diff.txt       # Diff with embedded fake API key
+└── contributor/                  # Open source contribution workflow
+    ├── CONTRIBUTOR-SKILL.md      # 8-phase fork-to-merge guide
+    ├── scripts/                  # Fork sync, branch naming, PR readiness
+    ├── references/               # First contribution, PR anatomy, etiquette
+    └── templates/                # PR body, title, and review response templates
 ```
 
 ---
