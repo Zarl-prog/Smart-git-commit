@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Separate local commits, pushes, PRs, and release actions.
+- Preview staged and unstaged changes without mutating the index or claiming to create commits.
+- Scan staged additions only, with redacted findings and explicit review for unsupported content.
+- Preview changelog text from ordinary Git commits without writing files or publishing.
+- Run regression tests with `npm test`.
+
 ## [1.1.0] — 2026-05-26
 
 ### Added

@@ -45,25 +45,10 @@ else
   WARNINGS+=("No test detection script found — verify manually")
 fi
 
-# CHECK 2: No secrets
-echo -e "  [2/7] Scanning for secrets..." >&2
-if [ -f "$SCRIPT_DIR/../scripts/scan-secrets.sh" ]; then
-  set +e
-  bash "$SCRIPT_DIR/../scripts/scan-secrets.sh" > /dev/null 2>&1
-  SCAN_EXIT=$?
-  set -e
-
-  if [ "$SCAN_EXIT" -eq 0 ]; then
-    echo -e "  ${GREEN}✓ No secrets found${NC}" >&2
-  else
-    echo -e "  ${RED}✗ Secrets detected in diff${NC}" >&2
-    BLOCKING+=("Secrets detected in diff — run scan-secrets.sh and fix before submitting")
-    ALL_PASSED=false
-  fi
-else
-  echo -e "  ${YELLOW}⚠ No scan-secrets.sh found — skipping${NC}" >&2
-  WARNINGS+=("No scan-secrets.sh found — recommend manual secret check")
-fi
+# CHECK 2: Review PR diff
+echo -e "  [2/7] Checking PR diff review..." >&2
+echo -e "  ${YELLOW}⚠ Review the full branch diff for credentials before publishing.${NC}" >&2
+WARNINGS+=("Review the full PR diff for credentials; the staged scanner does not scan commits")
 
 # CHECK 3: Not on main/master/develop
 echo -e "  [3/7] Checking target branch..." >&2

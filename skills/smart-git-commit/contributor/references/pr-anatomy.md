@@ -163,7 +163,7 @@ Show maintainers you've done your homework:
 ## Checklist
 
 - [x] Tests pass locally (342 passed, 0 failed)
-- [x] No secrets in diff (verified with scan-secrets.sh)
+- [x] Reviewed the full PR diff for secrets
 - [x] Docs updated if behavior changed
 - [x] CONTRIBUTING.md guidelines followed
 - [x] Self-reviewed the diff before submitting
@@ -325,7 +325,7 @@ Closes #234
 ## Checklist
 
 - [x] Tests pass locally (356 passed, 0 failed)
-- [x] No secrets in diff (verified with scan-secrets.sh)
+- [x] Reviewed the full PR diff for secrets
 - [x] Docs updated — added GOOGLE_OAUTH.md with setup instructions
 - [x] CONTRIBUTING.md guidelines followed
 - [x] Self-reviewed the diff — no debugging code or WIP commits

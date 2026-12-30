@@ -4,6 +4,7 @@
   "description": "Gold-standard Git commits — tested, atomic, secure, and richly documented with a 5-part format",
   "keywords": ["git", "commit", "conventional-commits", "agent-skills", "claude-code", "cursor"],
   "license": "MIT",
+  "scripts": { "test": "node --test skills/smart-git-commit/tests/*.test.mjs" },
   "repository": {
     "type": "git",
     "url": "https://github.com/Zarl-prog/Smart-git-commit.git"
