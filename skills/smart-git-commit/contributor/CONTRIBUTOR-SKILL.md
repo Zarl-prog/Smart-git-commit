@@ -99,7 +99,7 @@ Checklist (hard stops marked with **✗**, warnings marked with **⚠**):
 | Check | Type |
 |-------|------|
 | ✗ Tests pass (run the repo's test suite) | Hard stop |
-| ✗ No secrets in diff (reuse scan-secrets.sh) | Hard stop |
+| Review the full PR diff for credentials (the staged scanner only checks the next commit) | Manual check before publishing |
 | ✗ Not targeting `main` directly (must be feature branch) | Hard stop |
 | ✗ Fork is synced with upstream (no merge conflicts) | Hard stop |
 | ⚠ CONTRIBUTING.md rules followed | Warning |
