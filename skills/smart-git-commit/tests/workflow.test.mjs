@@ -20,8 +20,8 @@ const setup = (t) => {
   git("config", "user.name", "Test fixture");
   git("config", "user.email", "fixture@example.invalid");
   git("config", "commit.gpgsign", "false");
-  const run = (script, directory = cwd) => {
-    const result = spawnSync("bash", [join(scripts, script + ".sh")], {
+  const run = (script, directory = cwd, ...args) => {
+    const result = spawnSync("bash", [join(scripts, script + ".sh"), ...args], {
       cwd: directory, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10_000,
     });
     assert.ifError(result.error);
@@ -210,4 +210,57 @@ test("a conflicted index is surfaced in planning and blocks the staged scan", (t
   assert.equal(r.status, 1);
   assert.equal(r.json.status, "error");
   assert.match(r.json.message, /unmerged/);
+});
+
+test("test detection selects the declared package manager without running project code", (t) => {
+  const { cwd, write, run } = setup(t);
+  write("package.json", JSON.stringify({
+    packageManager: "pnpm@9.15.0",
+    scripts: { test: "node would-not-run.js" },
+  }));
+  const result = run("detect-test-runner", cwd, "--detect-only");
+  assert.equal(result.status, 0);
+  assert.deepEqual(result.json, { status: "detected", command: ["pnpm", "test"] });
+});
+
+test("dependency names and keywords do not masquerade as npm test scripts", (t) => {
+  const { write, run } = setup(t);
+  write("package.json", '{"keywords":["test"],"dependencies":{"test":"1.0.0"}}');
+  assert.deepEqual(run("detect-test-runner").json, { status: "not_found", command: null });
+});
+
+test("malformed package configuration does not silently skip verification", (t) => {
+  const { write, run } = setup(t);
+  write("package.json", '{"scripts":');
+  const r = run("detect-test-runner");
+  assert.equal(r.status, 1);
+  assert.equal(r.json.status, "error");
+});
+
+test("npm gate reports real success and failure without printing the test output", (t) => {
+  const { write, run } = setup(t);
+  const marker = "synthetic-log-marker";
+  write("package.json", JSON.stringify({
+    scripts: { test: `node -e "console.log('${marker}')"` },
+  }));
+  const passed = run("detect-test-runner");
+  assert.equal(passed.status, 0);
+  assert.equal(passed.json.status, "pass");
+  assert.equal(passed.json.exit_code, 0);
+  assert.equal((passed.stdout + passed.stderr).includes(marker), false);
+  write("package.json", JSON.stringify({ scripts: { test: 'node -e "process.exit(7)"' } }));
+  const failed = run("detect-test-runner");
+  assert.equal(failed.status, 1);
+  assert.equal(failed.json.status, "fail");
+  assert.equal(failed.json.exit_code, 7);
+  assert.equal(failed.json.reason, "test_failed");
+});
+
+test("running tests past the deadline fails closed", (t) => {
+  const { cwd, write, run } = setup(t);
+  write("package.json", JSON.stringify({ scripts: { test: 'node -e "setTimeout(() => {}, 30000)"' } }));
+  const r = run("detect-test-runner", cwd, "--timeout-ms", "100");
+  assert.equal(r.status, 1);
+  assert.equal(r.json.status, "fail");
+  assert.equal(r.json.reason, "timeout");
 });

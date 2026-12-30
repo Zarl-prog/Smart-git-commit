@@ -35,6 +35,12 @@ Impact: The last row no longer disappears during import.
 
 A small, obvious fix can use just a precise subject. Project rules always take precedence.
 
+The test helper can preview which command it would run with `--detect-only`
+without running project code. It reads `scripts.test` from `package.json`,
+honors npm, pnpm, Yarn and Bun, and reports a failed or timed-out run as a
+failure. Use it only in a trusted checkout or run the project's documented
+test command directly. The default timeout is five minutes.
+
 For release prep, the changelog helper previews grouped notes from a Git range without writing files or creating tags. See the [release workflow](skills/smart-git-commit/references/release-workflow.md).
 
 ## Project conventions and contributors

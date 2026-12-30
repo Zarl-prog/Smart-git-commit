@@ -6,5 +6,5 @@ points, then remove the fixtures. No external accounts or credentials are needed
 
 Coverage includes read-only planning, partially staged files, renames and
 unusual paths, scans before the first commit, deleted files, finding redaction,
-binary review, and Git errors. `test-scenarios.md` contains additional manual
+binary review, Git errors, test runner detection and timeouts, and changelog previews. `test-scenarios.md` contains additional manual
 agent prompts; those are not included in the automated test count.

@@ -26,11 +26,13 @@ ALL_PASSED=true
 echo -e "  [1/7] Checking tests..." >&2
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [ -f "$SCRIPT_DIR/../scripts/detect-test-runner.sh" ]; then
-  TEST_RESULT=$(bash "$SCRIPT_DIR/../scripts/detect-test-runner.sh" 2>/dev/null || echo '{"status":"not_found"}')
-  TEST_STATUS=$(echo "$TEST_RESULT" | grep -o '"status":"[^"]*"' | cut -d'"' -f4 || echo "not_found")
+  if TEST_RESULT=$(bash "$SCRIPT_DIR/../scripts/detect-test-runner.sh" 2>/dev/null); then
+    TEST_STATUS=$(printf '%s\n' "$TEST_RESULT" | grep -o '"status":"[^"]*"' | cut -d'"' -f4 || true)
+  else
+    TEST_STATUS=fail
+  fi
 
   if [ "$TEST_STATUS" = "pass" ]; then
-    TEST_COUNT=$(echo "$TEST_RESULT" | grep -o '"test_count":[0-9]*' | cut -d: -f2 || echo "all")
     echo -e "  ${GREEN}✓ Tests pass${NC}" >&2
   elif [ "$TEST_STATUS" = "not_found" ]; then
     echo -e "  ${YELLOW}⚠ No test runner detected — skipping${NC}" >&2

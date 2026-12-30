@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Preview staged and unstaged changes without mutating the index or claiming to create commits.
 - Scan staged additions only, with redacted findings and explicit review for unsupported content.
 - Preview changelog text from ordinary Git commits without writing files or publishing.
+- Preview the selected test command without executing it; honor the declared JavaScript package manager and report failures and timeouts accurately.
 - Run regression tests with `npm test`.
 
 ## [1.1.0] — 2026-05-26
